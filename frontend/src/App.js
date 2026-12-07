@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-
+const API_URL = "http://3.26.176.187:5000";
 export default function App() {
 
   const [title, setTitle] = useState('');
@@ -9,7 +9,7 @@ export default function App() {
   // Get all Todos
   const getTodos = async () => {
     try {
-      const response = await fetch('http://localhost:5000/all');
+      const response = await fetch(`${API_URL}/all`);
 
       const data = await response.json();
 
@@ -25,7 +25,8 @@ export default function App() {
   // Add Todo
   const addTodo = async () => {
     try {
-      const response = await fetch('http://localhost:5000/create', {
+      // const response = await fetch('http://localhost:5000/create', {
+      const response = await fetch(`${API_URL}/create`, {
         method: 'POST',
 
         headers: {
