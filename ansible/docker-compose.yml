@@ -1,0 +1,18 @@
+services:
+  frontend:
+    image: abdulwahab945/taskflow-frontend:1.2
+    container_name: taskflow-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    image: abdulwahab945/taskflow-backend:1.0
+    container_name: taskflow-backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env
+    restart: unless-stopped

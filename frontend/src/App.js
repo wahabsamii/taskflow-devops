@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-const API_URL = "http://3.26.176.187:5000";
-export default function App() {
+// const API_URL = "http://3.26.176.187:5000";
+const API_URL = "/api";
 
+export default function App() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [todos, setTodos] = useState([]);
